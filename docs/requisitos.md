@@ -126,7 +126,7 @@ Decorrem diretamente das cardinalidades `(min, max)` de [`modelo-conceitual.md`]
 | ID | Regra |
 |---|---|
 | RN-09 | O *slug* de cada projeto é único, pois identifica a URL do projeto. |
-| RNF-10 | As regras de campos obrigatórios e de unicidade (RN-09 a RN-13, RN-16, RN-24) devem ser garantidas por restrições da própria base de dados, e não apenas pela aplicação. |
+| RN-10 | O e-mail de acesso de cada usuário é único. |
 | RN-11 | Cada release do GitHub é registrada no máximo uma vez, identificada pelo ID gerado pelo GitHub. Releases cadastradas manualmente não possuem esse identificador. |
 | RN-12 | Cada repositório do GitHub corresponde a no máximo 1 projeto, para que o projeto de uma release possa ser identificado sem ambiguidade. |
 | RN-13 | Um mesmo projeto não pode ter a mesma tecnologia associada mais de uma vez. |
@@ -179,7 +179,7 @@ Decorrem diretamente das cardinalidades `(min, max)` de [`modelo-conceitual.md`]
 | ID | Requisito |
 |---|---|
 | RNF-09 | A base de dados deve impor restrições de **integridade referencial** (chaves estrangeiras) para os vínculos obrigatórios: projeto para perfil, certificado para perfil e release para projeto (RN-01, RN-02, RN-03), além das ligações entre projetos e tecnologias. Assim, nenhum registro crítico fica órfão, mesmo que a aplicação falhe. |
-| RNF-10 | As regras de campos obrigatórios e de unicidade (RN-09 a RN-13, RN-16) devem ser garantidas por restrições da própria base de dados, e não apenas pela aplicação. |
+| RNF-10 | As regras de campos obrigatórios e de unicidade (RN-09 a RN-13, RN-16, RN-24) devem ser garantidas por restrições da própria base de dados, e não apenas pela aplicação. |
 | RNF-11 | As regras que não podem ser expressas somente por restrições do banco, como o mínimo de 1 tecnologia por projeto (RN-04) e de 1 `ADMIN` por perfil (RN-07), devem ser validadas pela aplicação dentro da mesma operação que altera os dados. Uma operação que viole a regra deve ser recusada. |
 | RNF-12 | Operações que alteram vários registros, como criar um projeto com suas tecnologias ou excluir um projeto com suas releases, devem ser atômicas: ou tudo é aplicado, ou nada é. |
 | RNF-13 | As datas de criação e de última alteração dos registros devem ser mantidas automaticamente pelo sistema. |
