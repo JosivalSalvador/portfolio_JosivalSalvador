@@ -104,6 +104,8 @@ Mapeia o ecossistema de conhecimentos: linguagens, frameworks e ferramentas.
 | `nome` | Texto | Nome da ferramenta (ex.: `React`, `Node.js`, `PostgreSQL`, `Docker`, `GitHub Actions`). Não se repete entre tecnologias. |
 | `categoria` | Lista de valores | Classificação: *Frontend*, *Backend*, *Banco de Dados* ou *DevOps/Ferramentas*. |
 | `url_icone` | URL | Link ou caminho do ícone da tecnologia. |
+| `created_at` | Data e hora | Criação do registro. |
+| `updated_at` | Data e hora | Última alteração do registro. |
 
 ---
 
@@ -286,6 +288,8 @@ erDiagram
         texto nome
         lista categoria
         url url_icone
+        data_hora created_at
+        data_hora updated_at
     }
     Certificados {
         identificador id
