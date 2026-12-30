@@ -126,10 +126,11 @@ Decorrem diretamente das cardinalidades `(min, max)` de [`modelo-conceitual.md`]
 | ID | Regra |
 |---|---|
 | RN-09 | O *slug* de cada projeto é único, pois identifica a URL do projeto. |
-| RN-10 | O e-mail de acesso de cada usuário é único. |
+| RNF-10 | As regras de campos obrigatórios e de unicidade (RN-09 a RN-13, RN-16, RN-24) devem ser garantidas por restrições da própria base de dados, e não apenas pela aplicação. |
 | RN-11 | Cada release do GitHub é registrada no máximo uma vez, identificada pelo ID gerado pelo GitHub. Releases cadastradas manualmente não possuem esse identificador. |
 | RN-12 | Cada repositório do GitHub corresponde a no máximo 1 projeto, para que o projeto de uma release possa ser identificado sem ambiguidade. |
 | RN-13 | Um mesmo projeto não pode ter a mesma tecnologia associada mais de uma vez. |
+| RN-24 | O nome de cada tecnologia é único. |
 
 ### 3.3 Validação dos dados
 
@@ -220,7 +221,7 @@ A tabela relaciona cada caso de uso aos requisitos e regras que o sustentam.
 | UC-10 | RF-20 a RF-24, RF-42 | RN-10, RN-15, RN-22 | RNF-01, RNF-02, RNF-05, RNF-07 |
 | UC-11 | RF-24, RF-25, RF-26 | RN-23 | RNF-03, RNF-04 |
 | UC-12 | RF-27 a RF-31, RF-35, RF-44, RF-45 | RN-01, RN-04, RN-09, RN-13, RN-16, RN-17 | RNF-09 a RNF-13, RNF-19, RNF-20 |
-| UC-13 | RF-31, RF-32, RF-35, RF-44, RF-45 | RN-05, RN-16, RN-18 | RNF-09, RNF-11, RNF-19, RNF-20 |
+| UC-13 | RF-31, RF-32, RF-35, RF-44, RF-45 | RN-05, RN-16, RN-18, RN-24 | RNF-09, RNF-11, RNF-19, RNF-20 |
 | UC-14 | RF-31, RF-33, RF-35, RF-44, RF-45 | RN-02, RN-14, RN-16, RN-20 | RNF-09, RNF-19, RNF-20 |
 | UC-15 | RF-31, RF-34, RF-35 | RN-03, RN-11, RN-16, RN-20 | RNF-09, RNF-19 |
 | UC-16 | RF-36 a RF-41 | RN-03, RN-11, RN-12 | RNF-06, RNF-08 |

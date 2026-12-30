@@ -404,6 +404,7 @@ Em todos os casos desta seção, a **pré-condição** inclui estar autenticado 
 - **3a.** Se o arquivo do ícone tiver tipo ou tamanho não permitido, ou o envio falhar, o sistema recusa o arquivo, informa o motivo e a tecnologia não é salva com ele.
 - **X2a.** Se a tecnologia estiver associada a algum projeto, o sistema recusa a exclusão e informa quais projetos a utilizam, pois todo projeto precisa ter ao menos 1 tecnologia.
 - **4a.** Se algum campo obrigatório estiver vazio, o sistema recusa o salvamento e indica o que falta.
+- **4b.** Se já existir uma tecnologia com o nome informado, inclusive na edição, o sistema recusa o salvamento e solicita outro.
 
 ---
 

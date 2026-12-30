@@ -101,7 +101,7 @@ Mapeia o ecossistema de conhecimentos: linguagens, frameworks e ferramentas.
 | Atributo | Tipo | Descrição |
 |---|---|---|
 | `id` | Identificador | Identificador único da tecnologia. |
-| `nome` | Texto | Nome da ferramenta (ex.: `React`, `Node.js`, `PostgreSQL`, `Docker`, `GitHub Actions`). |
+| `nome` | Texto | Nome da ferramenta (ex.: `React`, `Node.js`, `PostgreSQL`, `Docker`, `GitHub Actions`). Não se repete entre tecnologias. |
 | `categoria` | Lista de valores | Classificação: *Frontend*, *Backend*, *Banco de Dados* ou *DevOps/Ferramentas*. |
 | `url_icone` | URL | Link ou caminho do ícone da tecnologia. |
 
