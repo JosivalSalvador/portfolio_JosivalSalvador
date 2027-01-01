@@ -5,6 +5,13 @@ native_enum Papel {
   GUEST = "GUEST"
 }
 
+native_enum CategoriaTecnologia {
+  FRONTEND           = "FRONTEND"
+  BACKEND            = "BACKEND"
+  BANCO_DE_DADOS     = "BANCO_DE_DADOS"
+  DEVOPS_FERRAMENTAS = "DEVOPS_FERRAMENTAS"
+}
+
 model Perfil {
   id             Uuid                       @id @default(sql`gen_random_uuid()`)
   nomeCompleto   String                     @map("nome_completo")
@@ -18,6 +25,7 @@ model Perfil {
   createdAt      TimestamptzString          @default(now()) @map("created_at")
   updatedAt      temporal.updatedAtString() @map("updated_at")
   usuarios       Usuario[]
+  projetos       Projeto[]
 
   @@map("perfil")
 }
@@ -33,4 +41,49 @@ model Usuario {
   perfil    Perfil?                    @relation(fields: [perfilId], references: [id], onDelete: Restrict)
 
   @@map("usuarios")
+}
+
+model Tecnologia {
+  id        Uuid                         @id @default(sql`gen_random_uuid()`)
+  nome      String                       @unique
+  categoria pg.enum(CategoriaTecnologia)
+  urlIcone  String?                      @map("url_icone")
+  createdAt TimestamptzString            @default(now()) @map("created_at")
+  updatedAt temporal.updatedAtString()   @map("updated_at")
+  projetos  ProjetoTecnologia[]
+
+  @@map("tecnologias")
+}
+
+model Projeto {
+  id                   Uuid                       @id @default(sql`gen_random_uuid()`)
+  titulo               String
+  slug                 String                     @unique
+  resumo               String
+  descricaoDetalhada   String                     @map("descricao_detalhada")
+  notasArquitetura     String?                    @map("notas_arquitetura")
+  decisoesTecnologicas String?                    @map("decisoes_tecnologicas")
+  desafiosSolucoes     String?                    @map("desafios_e_solucoes")
+  urlDeploy            String?                    @map("url_deploy")
+  urlRepositorio       String                     @map("url_repositorio")
+  githubRepoName       String                     @unique @map("github_repo_name")
+  urlCapa              String                     @map("url_capa")
+  destaque             Boolean                    @default(false)
+  createdAt            TimestamptzString          @default(now()) @map("created_at")
+  updatedAt            temporal.updatedAtString() @map("updated_at")
+  perfilId             Uuid                       @map("perfil_id")
+  perfil               Perfil                     @relation(fields: [perfilId], references: [id], onDelete: Restrict)
+  tecnologias          ProjetoTecnologia[]
+
+  @@map("projetos")
+}
+
+model ProjetoTecnologia {
+  projetoId    Uuid       @map("projeto_id")
+  tecnologiaId Uuid       @map("tecnologia_id")
+  projeto      Projeto    @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+  tecnologia   Tecnologia @relation(fields: [tecnologiaId], references: [id], onDelete: Restrict)
+
+  @@id([projetoId, tecnologiaId])
+  @@map("projeto_tecnologias")
 }

@@ -8,6 +8,18 @@
       "model": "Perfil",
       "namespace": "public"
     },
+    "projeto_tecnologias": {
+      "model": "ProjetoTecnologia",
+      "namespace": "public"
+    },
+    "projetos": {
+      "model": "Projeto",
+      "namespace": "public"
+    },
+    "tecnologias": {
+      "model": "Tecnologia",
+      "namespace": "public"
+    },
     "usuarios": {
       "model": "Usuario",
       "namespace": "public"
@@ -98,6 +110,21 @@
               }
             },
             "relations": {
+              "projetos": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "perfilId"
+                  ]
+                },
+                "to": {
+                  "model": "Projeto",
+                  "namespace": "public"
+                }
+              },
               "usuarios": {
                 "cardinality": "1:N",
                 "on": {
@@ -152,6 +179,363 @@
               },
               "namespaceId": "public",
               "table": "perfil"
+            }
+          },
+          "Projeto": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "decisoesTecnologicas": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "desafiosSolucoes": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "descricaoDetalhada": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "destaque": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "githubRepoName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "notasArquitetura": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "perfilId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "resumo": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "slug": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "titulo": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "urlCapa": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "urlDeploy": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "urlRepositorio": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "perfil": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "perfilId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Perfil",
+                  "namespace": "public"
+                }
+              },
+              "tecnologias": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "projetoId"
+                  ]
+                },
+                "to": {
+                  "model": "ProjetoTecnologia",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "decisoesTecnologicas": {
+                  "column": "decisoes_tecnologicas"
+                },
+                "desafiosSolucoes": {
+                  "column": "desafios_e_solucoes"
+                },
+                "descricaoDetalhada": {
+                  "column": "descricao_detalhada"
+                },
+                "destaque": {
+                  "column": "destaque"
+                },
+                "githubRepoName": {
+                  "column": "github_repo_name"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "notasArquitetura": {
+                  "column": "notas_arquitetura"
+                },
+                "perfilId": {
+                  "column": "perfil_id"
+                },
+                "resumo": {
+                  "column": "resumo"
+                },
+                "slug": {
+                  "column": "slug"
+                },
+                "titulo": {
+                  "column": "titulo"
+                },
+                "updatedAt": {
+                  "column": "updated_at"
+                },
+                "urlCapa": {
+                  "column": "url_capa"
+                },
+                "urlDeploy": {
+                  "column": "url_deploy"
+                },
+                "urlRepositorio": {
+                  "column": "url_repositorio"
+                }
+              },
+              "namespaceId": "public",
+              "table": "projetos"
+            }
+          },
+          "ProjetoTecnologia": {
+            "fields": {
+              "projetoId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "tecnologiaId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "projeto": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "projetoId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Projeto",
+                  "namespace": "public"
+                }
+              },
+              "tecnologia": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "tecnologiaId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Tecnologia",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "projetoId": {
+                  "column": "projeto_id"
+                },
+                "tecnologiaId": {
+                  "column": "tecnologia_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "projeto_tecnologias"
+            }
+          },
+          "Tecnologia": {
+            "fields": {
+              "categoria": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "CategoriaTecnologia"
+                  }
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "nome": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "urlIcone": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "projetos": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "tecnologiaId"
+                  ]
+                },
+                "to": {
+                  "model": "ProjetoTecnologia",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "categoria": {
+                  "column": "categoria"
+                },
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "nome": {
+                  "column": "nome"
+                },
+                "updatedAt": {
+                  "column": "updated_at"
+                },
+                "urlIcone": {
+                  "column": "url_icone"
+                }
+              },
+              "namespaceId": "public",
+              "table": "tecnologias"
             }
           },
           "Usuario": {
@@ -264,6 +648,16 @@
       "public": {
         "entries": {
           "native_enum": {
+            "CategoriaTecnologia": {
+              "kind": "postgres-enum",
+              "members": [
+                "FRONTEND",
+                "BACKEND",
+                "BANCO_DE_DADOS",
+                "DEVOPS_FERRAMENTAS"
+              ],
+              "typeName": "CategoriaTecnologia"
+            },
             "Papel": {
               "kind": "postgres-enum",
               "members": [
@@ -348,6 +742,297 @@
                 ]
               },
               "uniques": []
+            },
+            "projeto_tecnologias": {
+              "columns": {
+                "projeto_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "tecnologia_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "projeto_tecnologias_projeto_id_idx_6bee3f9f"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "projeto_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "projeto_tecnologias"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "projetos"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "projeto_tecnologias_tecnologia_id_idx_5ddb7173"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "tecnologia_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "projeto_tecnologias"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "tecnologias"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "projeto_id"
+                  ],
+                  "name": "projeto_tecnologias_projeto_id_idx_6bee3f9f",
+                  "prefix": "projeto_tecnologias_projeto_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "tecnologia_id"
+                  ],
+                  "name": "projeto_tecnologias_tecnologia_id_idx_5ddb7173",
+                  "prefix": "projeto_tecnologias_tecnologia_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "projeto_id",
+                  "tecnologia_id"
+                ]
+              },
+              "uniques": []
+            },
+            "projetos": {
+              "columns": {
+                "created_at": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "decisoes_tecnologicas": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "desafios_e_solucoes": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "descricao_detalhada": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "destaque": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "github_repo_name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "notas_arquitetura": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "perfil_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "resumo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "slug": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "titulo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "updated_at": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false
+                },
+                "url_capa": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "url_deploy": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "url_repositorio": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "projetos_perfil_id_idx_0e75ecf5"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "perfil_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "projetos"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "perfil"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "perfil_id"
+                  ],
+                  "name": "projetos_perfil_id_idx_0e75ecf5",
+                  "prefix": "projetos_perfil_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "slug"
+                  ]
+                },
+                {
+                  "columns": [
+                    "github_repo_name"
+                  ]
+                }
+              ]
+            },
+            "tecnologias": {
+              "columns": {
+                "categoria": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "CategoriaTecnologia"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "CategoriaTecnologia",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "created_at": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "nome": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "updated_at": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false
+                },
+                "url_icone": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "nome"
+                  ]
+                }
+              ]
             },
             "usuarios": {
               "columns": {
@@ -451,6 +1136,15 @@
             }
           },
           "valueSet": {
+            "CategoriaTecnologia": {
+              "kind": "valueSet",
+              "values": [
+                "FRONTEND",
+                "BACKEND",
+                "BANCO_DE_DADOS",
+                "DEVOPS_FERRAMENTAS"
+              ]
+            },
             "Papel": {
               "kind": "valueSet",
               "values": [
@@ -464,10 +1158,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "0265803b8f7d063b972abdc145c7780094f9532fff0a5021f157c461bdc5a622"
+    "storageHash": "9117fbcdbec525987b521da3a199f1bac6a467eeed183fee2379b80b69fa77fb"
   },
   "execution": {
-    "executionHash": "25950376f505f87c5dfccf299e073c5c779df0fc5db88c1a28d994f2fee44ef0",
+    "executionHash": "365f20a589c739b25f86d30eb018ebd863c3f57c92e1363b88f0e0b38396f8fe",
     "mutations": {
       "defaults": [
         {
@@ -481,6 +1175,36 @@
           },
           "ref": {
             "entry": "perfil",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "projetos",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "tecnologias",
             "field": "updated_at",
             "namespace": "public"
           }
