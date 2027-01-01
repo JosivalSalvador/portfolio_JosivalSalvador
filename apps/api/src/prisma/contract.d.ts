@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'0265803b8f7d063b972abdc145c7780094f9532fff0a5021f157c461bdc5a622'>;
+  StorageHashBase<'9117fbcdbec525987b521da3a199f1bac6a467eeed183fee2379b80b69fa77fb'>;
 export type ExecutionHash =
-  ExecutionHashBase<'25950376f505f87c5dfccf299e073c5c779df0fc5db88c1a28d994f2fee44ef0'>;
+  ExecutionHashBase<'365f20a589c739b25f86d30eb018ebd863c3f57c92e1363b88f0e0b38396f8fe'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -247,6 +247,36 @@ export type FieldOutputTypes = {
       readonly urlGithub: CodecTypes['pg/text@1']['output'];
       readonly urlLinkedin: CodecTypes['pg/text@1']['output'];
     };
+    readonly Projeto: {
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly decisoesTecnologicas: CodecTypes['pg/text@1']['output'] | null;
+      readonly desafiosSolucoes: CodecTypes['pg/text@1']['output'] | null;
+      readonly descricaoDetalhada: CodecTypes['pg/text@1']['output'];
+      readonly destaque: CodecTypes['pg/bool@1']['output'];
+      readonly githubRepoName: CodecTypes['pg/text@1']['output'];
+      readonly id: CodecTypes['pg/uuid@1']['output'];
+      readonly notasArquitetura: CodecTypes['pg/text@1']['output'] | null;
+      readonly perfilId: CodecTypes['pg/uuid@1']['output'];
+      readonly resumo: CodecTypes['pg/text@1']['output'];
+      readonly slug: CodecTypes['pg/text@1']['output'];
+      readonly titulo: CodecTypes['pg/text@1']['output'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly urlCapa: CodecTypes['pg/text@1']['output'];
+      readonly urlDeploy: CodecTypes['pg/text@1']['output'] | null;
+      readonly urlRepositorio: CodecTypes['pg/text@1']['output'];
+    };
+    readonly ProjetoTecnologia: {
+      readonly projetoId: CodecTypes['pg/uuid@1']['output'];
+      readonly tecnologiaId: CodecTypes['pg/uuid@1']['output'];
+    };
+    readonly Tecnologia: {
+      readonly categoria: 'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_FERRAMENTAS';
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly id: CodecTypes['pg/uuid@1']['output'];
+      readonly nome: CodecTypes['pg/text@1']['output'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly urlIcone: CodecTypes['pg/text@1']['output'] | null;
+    };
     readonly Usuario: {
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
       readonly email: CodecTypes['pg/text@1']['output'];
@@ -272,6 +302,36 @@ export type FieldInputTypes = {
       readonly urlCvPdf: CodecTypes['pg/text@1']['input'] | null;
       readonly urlGithub: CodecTypes['pg/text@1']['input'];
       readonly urlLinkedin: CodecTypes['pg/text@1']['input'];
+    };
+    readonly Projeto: {
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly decisoesTecnologicas: CodecTypes['pg/text@1']['input'] | null;
+      readonly desafiosSolucoes: CodecTypes['pg/text@1']['input'] | null;
+      readonly descricaoDetalhada: CodecTypes['pg/text@1']['input'];
+      readonly destaque: CodecTypes['pg/bool@1']['input'];
+      readonly githubRepoName: CodecTypes['pg/text@1']['input'];
+      readonly id: CodecTypes['pg/uuid@1']['input'];
+      readonly notasArquitetura: CodecTypes['pg/text@1']['input'] | null;
+      readonly perfilId: CodecTypes['pg/uuid@1']['input'];
+      readonly resumo: CodecTypes['pg/text@1']['input'];
+      readonly slug: CodecTypes['pg/text@1']['input'];
+      readonly titulo: CodecTypes['pg/text@1']['input'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly urlCapa: CodecTypes['pg/text@1']['input'];
+      readonly urlDeploy: CodecTypes['pg/text@1']['input'] | null;
+      readonly urlRepositorio: CodecTypes['pg/text@1']['input'];
+    };
+    readonly ProjetoTecnologia: {
+      readonly projetoId: CodecTypes['pg/uuid@1']['input'];
+      readonly tecnologiaId: CodecTypes['pg/uuid@1']['input'];
+    };
+    readonly Tecnologia: {
+      readonly categoria: 'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_FERRAMENTAS';
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly id: CodecTypes['pg/uuid@1']['input'];
+      readonly nome: CodecTypes['pg/text@1']['input'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly urlIcone: CodecTypes['pg/text@1']['input'] | null;
     };
     readonly Usuario: {
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
@@ -299,6 +359,36 @@ export type StorageColumnTypes = {
       readonly url_github: CodecTypes['pg/text@1']['output'];
       readonly url_linkedin: CodecTypes['pg/text@1']['output'];
     };
+    readonly projeto_tecnologias: {
+      readonly projeto_id: CodecTypes['pg/uuid@1']['output'];
+      readonly tecnologia_id: CodecTypes['pg/uuid@1']['output'];
+    };
+    readonly projetos: {
+      readonly created_at: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly decisoes_tecnologicas: CodecTypes['pg/text@1']['output'] | null;
+      readonly desafios_e_solucoes: CodecTypes['pg/text@1']['output'] | null;
+      readonly descricao_detalhada: CodecTypes['pg/text@1']['output'];
+      readonly destaque: CodecTypes['pg/bool@1']['output'];
+      readonly github_repo_name: CodecTypes['pg/text@1']['output'];
+      readonly id: CodecTypes['pg/uuid@1']['output'];
+      readonly notas_arquitetura: CodecTypes['pg/text@1']['output'] | null;
+      readonly perfil_id: CodecTypes['pg/uuid@1']['output'];
+      readonly resumo: CodecTypes['pg/text@1']['output'];
+      readonly slug: CodecTypes['pg/text@1']['output'];
+      readonly titulo: CodecTypes['pg/text@1']['output'];
+      readonly updated_at: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly url_capa: CodecTypes['pg/text@1']['output'];
+      readonly url_deploy: CodecTypes['pg/text@1']['output'] | null;
+      readonly url_repositorio: CodecTypes['pg/text@1']['output'];
+    };
+    readonly tecnologias: {
+      readonly categoria: 'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_FERRAMENTAS';
+      readonly created_at: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly id: CodecTypes['pg/uuid@1']['output'];
+      readonly nome: CodecTypes['pg/text@1']['output'];
+      readonly updated_at: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly url_icone: CodecTypes['pg/text@1']['output'] | null;
+    };
     readonly usuarios: {
       readonly created_at: CodecTypes['pg/timestamptz-string@1']['output'];
       readonly email: CodecTypes['pg/text@1']['output'];
@@ -325,6 +415,36 @@ export type StorageColumnInputTypes = {
       readonly url_github: CodecTypes['pg/text@1']['input'];
       readonly url_linkedin: CodecTypes['pg/text@1']['input'];
     };
+    readonly projeto_tecnologias: {
+      readonly projeto_id: CodecTypes['pg/uuid@1']['input'];
+      readonly tecnologia_id: CodecTypes['pg/uuid@1']['input'];
+    };
+    readonly projetos: {
+      readonly created_at: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly decisoes_tecnologicas: CodecTypes['pg/text@1']['input'] | null;
+      readonly desafios_e_solucoes: CodecTypes['pg/text@1']['input'] | null;
+      readonly descricao_detalhada: CodecTypes['pg/text@1']['input'];
+      readonly destaque: CodecTypes['pg/bool@1']['input'];
+      readonly github_repo_name: CodecTypes['pg/text@1']['input'];
+      readonly id: CodecTypes['pg/uuid@1']['input'];
+      readonly notas_arquitetura: CodecTypes['pg/text@1']['input'] | null;
+      readonly perfil_id: CodecTypes['pg/uuid@1']['input'];
+      readonly resumo: CodecTypes['pg/text@1']['input'];
+      readonly slug: CodecTypes['pg/text@1']['input'];
+      readonly titulo: CodecTypes['pg/text@1']['input'];
+      readonly updated_at: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly url_capa: CodecTypes['pg/text@1']['input'];
+      readonly url_deploy: CodecTypes['pg/text@1']['input'] | null;
+      readonly url_repositorio: CodecTypes['pg/text@1']['input'];
+    };
+    readonly tecnologias: {
+      readonly categoria: 'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_FERRAMENTAS';
+      readonly created_at: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly id: CodecTypes['pg/uuid@1']['input'];
+      readonly nome: CodecTypes['pg/text@1']['input'];
+      readonly updated_at: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly url_icone: CodecTypes['pg/text@1']['input'] | null;
+    };
     readonly usuarios: {
       readonly created_at: CodecTypes['pg/timestamptz-string@1']['input'];
       readonly email: CodecTypes['pg/text@1']['input'];
@@ -350,8 +470,47 @@ export namespace Models {
     urlCvPdf: CodecTypes['pg/text@1']['output'] | null;
     urlGithub: CodecTypes['pg/text@1']['output'];
     urlLinkedin: CodecTypes['pg/text@1']['output'];
+    projetos: public_Projeto[];
     usuarios: public_Usuario[];
-    readonly [RelationKeys]?: 'usuarios';
+    readonly [RelationKeys]?: 'projetos' | 'usuarios';
+  };
+  export type public_Projeto = {
+    createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    decisoesTecnologicas: CodecTypes['pg/text@1']['output'] | null;
+    desafiosSolucoes: CodecTypes['pg/text@1']['output'] | null;
+    descricaoDetalhada: CodecTypes['pg/text@1']['output'];
+    destaque: CodecTypes['pg/bool@1']['output'];
+    githubRepoName: CodecTypes['pg/text@1']['output'];
+    id: CodecTypes['pg/uuid@1']['output'];
+    notasArquitetura: CodecTypes['pg/text@1']['output'] | null;
+    perfilId: CodecTypes['pg/uuid@1']['output'];
+    resumo: CodecTypes['pg/text@1']['output'];
+    slug: CodecTypes['pg/text@1']['output'];
+    titulo: CodecTypes['pg/text@1']['output'];
+    updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    urlCapa: CodecTypes['pg/text@1']['output'];
+    urlDeploy: CodecTypes['pg/text@1']['output'] | null;
+    urlRepositorio: CodecTypes['pg/text@1']['output'];
+    perfil: public_Perfil;
+    tecnologias: public_ProjetoTecnologia[];
+    readonly [RelationKeys]?: 'perfil' | 'tecnologias';
+  };
+  export type public_ProjetoTecnologia = {
+    projetoId: CodecTypes['pg/uuid@1']['output'];
+    tecnologiaId: CodecTypes['pg/uuid@1']['output'];
+    projeto: public_Projeto;
+    tecnologia: public_Tecnologia;
+    readonly [RelationKeys]?: 'projeto' | 'tecnologia';
+  };
+  export type public_Tecnologia = {
+    categoria: 'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_FERRAMENTAS';
+    createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    id: CodecTypes['pg/uuid@1']['output'];
+    nome: CodecTypes['pg/text@1']['output'];
+    updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    urlIcone: CodecTypes['pg/text@1']['output'] | null;
+    projetos: public_ProjetoTecnologia[];
+    readonly [RelationKeys]?: 'projetos';
   };
   export type public_Usuario = {
     createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
@@ -369,6 +528,9 @@ export namespace Models {
 export declare const models: {
   public: {
     Perfil: Models.public_Perfil;
+    Projeto: Models.public_Projeto;
+    ProjetoTecnologia: Models.public_ProjetoTecnologia;
+    Tecnologia: Models.public_Tecnologia;
     Usuario: Models.public_Usuario;
   };
 };
@@ -470,6 +632,250 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
+            readonly projeto_tecnologias: {
+              columns: {
+                readonly projeto_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly tecnologia_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['projeto_id', 'tecnologia_id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'projeto_tecnologias_projeto_id_idx_6bee3f9f';
+                  readonly prefix: 'projeto_tecnologias_projeto_id_idx';
+                  readonly columns: readonly ['projeto_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'projeto_tecnologias_tecnologia_id_idx_5ddb7173';
+                  readonly prefix: 'projeto_tecnologias_tecnologia_id_idx';
+                  readonly columns: readonly ['tecnologia_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'projeto_tecnologias';
+                    readonly columns: readonly ['projeto_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'projetos';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'projeto_tecnologias';
+                    readonly columns: readonly ['tecnologia_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'tecnologias';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly projetos: {
+              columns: {
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly many: false;
+                };
+                readonly decisoes_tecnologicas: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly desafios_e_solucoes: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly descricao_detalhada: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly destaque: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly github_repo_name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly notas_arquitetura: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly perfil_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly resumo: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly slug: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly titulo: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updated_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly url_capa: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly url_deploy: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly url_repositorio: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [
+                { readonly columns: readonly ['slug'] },
+                { readonly columns: readonly ['github_repo_name'] },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'projetos_perfil_id_idx_0e75ecf5';
+                  readonly prefix: 'projetos_perfil_id_idx';
+                  readonly columns: readonly ['perfil_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'projetos';
+                    readonly columns: readonly ['perfil_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'perfil';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly tecnologias: {
+              columns: {
+                readonly categoria: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly typeName: 'CategoriaTecnologia' };
+                  readonly many: false;
+                };
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly nome: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updated_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly url_icone: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['nome'] }];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
             readonly usuarios: {
               columns: {
                 readonly created_at: {
@@ -548,6 +954,15 @@ type ContractBase = Omit<
             };
           };
           readonly valueSet: {
+            readonly CategoriaTecnologia: {
+              readonly kind: 'valueSet';
+              readonly values: readonly [
+                'FRONTEND',
+                'BACKEND',
+                'BANCO_DE_DADOS',
+                'DEVOPS_FERRAMENTAS',
+              ];
+            };
             readonly Papel: {
               readonly kind: 'valueSet';
               readonly values: readonly ['ADMIN', 'GUEST'];
@@ -564,6 +979,15 @@ type ContractBase = Omit<
   readonly targetFamily: 'sql';
   readonly roots: {
     readonly perfil: { readonly namespace: 'public' & NamespaceId; readonly model: 'Perfil' };
+    readonly projeto_tecnologias: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ProjetoTecnologia';
+    };
+    readonly projetos: { readonly namespace: 'public' & NamespaceId; readonly model: 'Projeto' };
+    readonly tecnologias: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'Tecnologia';
+    };
     readonly usuarios: { readonly namespace: 'public' & NamespaceId; readonly model: 'Usuario' };
   };
   readonly domain: {
@@ -624,6 +1048,17 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly projetos: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Projeto';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['perfilId'];
+                };
+              };
               readonly usuarios: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -651,6 +1086,236 @@ type ContractBase = Omit<
                 readonly urlCvPdf: { readonly column: 'url_cv_pdf' };
                 readonly urlGithub: { readonly column: 'url_github' };
                 readonly urlLinkedin: { readonly column: 'url_linkedin' };
+              };
+            };
+          };
+          readonly Projeto: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly decisoesTecnologicas: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly desafiosSolucoes: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly descricaoDetalhada: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly destaque: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly githubRepoName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly notasArquitetura: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly perfilId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly resumo: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly slug: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly titulo: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly urlCapa: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly urlDeploy: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly urlRepositorio: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly perfil: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Perfil';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['perfilId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly tecnologias: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ProjetoTecnologia';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['projetoId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'projetos';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly decisoesTecnologicas: { readonly column: 'decisoes_tecnologicas' };
+                readonly desafiosSolucoes: { readonly column: 'desafios_e_solucoes' };
+                readonly descricaoDetalhada: { readonly column: 'descricao_detalhada' };
+                readonly destaque: { readonly column: 'destaque' };
+                readonly githubRepoName: { readonly column: 'github_repo_name' };
+                readonly id: { readonly column: 'id' };
+                readonly notasArquitetura: { readonly column: 'notas_arquitetura' };
+                readonly perfilId: { readonly column: 'perfil_id' };
+                readonly resumo: { readonly column: 'resumo' };
+                readonly slug: { readonly column: 'slug' };
+                readonly titulo: { readonly column: 'titulo' };
+                readonly updatedAt: { readonly column: 'updated_at' };
+                readonly urlCapa: { readonly column: 'url_capa' };
+                readonly urlDeploy: { readonly column: 'url_deploy' };
+                readonly urlRepositorio: { readonly column: 'url_repositorio' };
+              };
+            };
+          };
+          readonly ProjetoTecnologia: {
+            readonly fields: {
+              readonly projetoId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly tecnologiaId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly projeto: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Projeto';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['projetoId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly tecnologia: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Tecnologia';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['tecnologiaId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'projeto_tecnologias';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly projetoId: { readonly column: 'projeto_id' };
+                readonly tecnologiaId: { readonly column: 'tecnologia_id' };
+              };
+            };
+          };
+          readonly Tecnologia: {
+            readonly fields: {
+              readonly categoria: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'CategoriaTecnologia' };
+                };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly nome: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly urlIcone: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly projetos: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ProjetoTecnologia';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['tecnologiaId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'tecnologias';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly categoria: { readonly column: 'categoria' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly id: { readonly column: 'id' };
+                readonly nome: { readonly column: 'nome' };
+                readonly updatedAt: { readonly column: 'updated_at' };
+                readonly urlIcone: { readonly column: 'url_icone' };
               };
             };
           };
@@ -764,6 +1429,24 @@ type ContractBase = Omit<
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'perfil';
+            readonly field: 'updated_at';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'projetos';
+            readonly field: 'updated_at';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'tecnologias';
             readonly field: 'updated_at';
             readonly namespace: 'public';
           };

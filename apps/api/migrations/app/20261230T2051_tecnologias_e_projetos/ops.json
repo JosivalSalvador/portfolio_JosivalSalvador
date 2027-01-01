@@ -1,0 +1,510 @@
+[
+  {
+    "id": "createNativeEnumType.CategoriaTecnologia",
+    "label": "Create enum type \"CategoriaTecnologia\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "CategoriaTecnologia"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"CategoriaTecnologia\"",
+        "sql": "CREATE TYPE \"public\".\"CategoriaTecnologia\" AS ENUM ('FRONTEND', 'BACKEND', 'BANCO_DE_DADOS', 'DEVOPS_FERRAMENTAS')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.projeto_tecnologias",
+    "label": "Create table \"projeto_tecnologias\"",
+    "summary": "Creates table \"projeto_tecnologias\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "projeto_tecnologias"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"projeto_tecnologias\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"projeto_tecnologias\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"projeto_tecnologias\"",
+        "sql": "CREATE TABLE \"public\".\"projeto_tecnologias\" (\n  \"projeto_id\" uuid NOT NULL,\n  \"tecnologia_id\" uuid NOT NULL,\n  PRIMARY KEY (\"projeto_id\", \"tecnologia_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"projeto_tecnologias\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"projeto_tecnologias\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.projetos",
+    "label": "Create table \"projetos\"",
+    "summary": "Creates table \"projetos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "projetos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"projetos\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"projetos\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"projetos\"",
+        "sql": "CREATE TABLE \"public\".\"projetos\" (\n  \"created_at\" timestamptz DEFAULT (now()) NOT NULL,\n  \"decisoes_tecnologicas\" text,\n  \"desafios_e_solucoes\" text,\n  \"descricao_detalhada\" text NOT NULL,\n  \"destaque\" bool DEFAULT false NOT NULL,\n  \"github_repo_name\" text NOT NULL,\n  \"id\" uuid DEFAULT (gen_random_uuid()) NOT NULL,\n  \"notas_arquitetura\" text,\n  \"perfil_id\" uuid NOT NULL,\n  \"resumo\" text NOT NULL,\n  \"slug\" text NOT NULL,\n  \"titulo\" text NOT NULL,\n  \"updated_at\" timestamptz NOT NULL,\n  \"url_capa\" text NOT NULL,\n  \"url_deploy\" text,\n  \"url_repositorio\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"projetos\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"projetos\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.tecnologias",
+    "label": "Create table \"tecnologias\"",
+    "summary": "Creates table \"tecnologias\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "tecnologias"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"tecnologias\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tecnologias\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"tecnologias\"",
+        "sql": "CREATE TABLE \"public\".\"tecnologias\" (\n  \"categoria\" \"CategoriaTecnologia\" NOT NULL,\n  \"created_at\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" uuid DEFAULT (gen_random_uuid()) NOT NULL,\n  \"nome\" text NOT NULL,\n  \"updated_at\" timestamptz NOT NULL,\n  \"url_icone\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"tecnologias\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tecnologias\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.projetos.projetos_slug_key",
+    "label": "Add unique constraint on \"projetos\" (slug)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "projetos_slug_key",
+        "table": "projetos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"projetos_slug_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "projetos_slug_key",
+          "public",
+          "\"public\".\"projetos\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"projetos_slug_key\"",
+        "sql": "ALTER TABLE \"public\".\"projetos\" ADD CONSTRAINT \"projetos_slug_key\" UNIQUE (\"slug\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"projetos_slug_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "projetos_slug_key",
+          "public",
+          "\"public\".\"projetos\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.projetos.projetos_github_repo_name_key",
+    "label": "Add unique constraint on \"projetos\" (github_repo_name)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "projetos_github_repo_name_key",
+        "table": "projetos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"projetos_github_repo_name_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "projetos_github_repo_name_key",
+          "public",
+          "\"public\".\"projetos\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"projetos_github_repo_name_key\"",
+        "sql": "ALTER TABLE \"public\".\"projetos\" ADD CONSTRAINT \"projetos_github_repo_name_key\" UNIQUE (\"github_repo_name\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"projetos_github_repo_name_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "projetos_github_repo_name_key",
+          "public",
+          "\"public\".\"projetos\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.tecnologias.tecnologias_nome_key",
+    "label": "Add unique constraint on \"tecnologias\" (nome)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "tecnologias_nome_key",
+        "table": "tecnologias"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"tecnologias_nome_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tecnologias_nome_key",
+          "public",
+          "\"public\".\"tecnologias\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"tecnologias_nome_key\"",
+        "sql": "ALTER TABLE \"public\".\"tecnologias\" ADD CONSTRAINT \"tecnologias_nome_key\" UNIQUE (\"nome\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"tecnologias_nome_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "tecnologias_nome_key",
+          "public",
+          "\"public\".\"tecnologias\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.projeto_tecnologias.projeto_tecnologias_projeto_id_idx_6bee3f9f",
+    "label": "Create index \"projeto_tecnologias_projeto_id_idx_6bee3f9f\" on \"projeto_tecnologias\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "projeto_tecnologias_projeto_id_idx_6bee3f9f",
+        "table": "projeto_tecnologias"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"projeto_tecnologias_projeto_id_idx_6bee3f9f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"projeto_tecnologias_projeto_id_idx_6bee3f9f\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"projeto_tecnologias_projeto_id_idx_6bee3f9f\"",
+        "sql": "CREATE INDEX \"projeto_tecnologias_projeto_id_idx_6bee3f9f\" ON \"public\".\"projeto_tecnologias\" (\"projeto_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"projeto_tecnologias_projeto_id_idx_6bee3f9f\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"projeto_tecnologias_projeto_id_idx_6bee3f9f\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.projeto_tecnologias.projeto_tecnologias_tecnologia_id_idx_5ddb7173",
+    "label": "Create index \"projeto_tecnologias_tecnologia_id_idx_5ddb7173\" on \"projeto_tecnologias\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "projeto_tecnologias_tecnologia_id_idx_5ddb7173",
+        "table": "projeto_tecnologias"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"projeto_tecnologias_tecnologia_id_idx_5ddb7173\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"projeto_tecnologias_tecnologia_id_idx_5ddb7173\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"projeto_tecnologias_tecnologia_id_idx_5ddb7173\"",
+        "sql": "CREATE INDEX \"projeto_tecnologias_tecnologia_id_idx_5ddb7173\" ON \"public\".\"projeto_tecnologias\" (\"tecnologia_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"projeto_tecnologias_tecnologia_id_idx_5ddb7173\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"projeto_tecnologias_tecnologia_id_idx_5ddb7173\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.projetos.projetos_perfil_id_idx_0e75ecf5",
+    "label": "Create index \"projetos_perfil_id_idx_0e75ecf5\" on \"projetos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "projetos_perfil_id_idx_0e75ecf5",
+        "table": "projetos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"projetos_perfil_id_idx_0e75ecf5\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"projetos_perfil_id_idx_0e75ecf5\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"projetos_perfil_id_idx_0e75ecf5\"",
+        "sql": "CREATE INDEX \"projetos_perfil_id_idx_0e75ecf5\" ON \"public\".\"projetos\" (\"perfil_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"projetos_perfil_id_idx_0e75ecf5\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"projetos_perfil_id_idx_0e75ecf5\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.projeto_tecnologias.projeto_tecnologias_projeto_id_fkey",
+    "label": "Add foreign key \"projeto_tecnologias_projeto_id_fkey\" on \"projeto_tecnologias\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "projeto_tecnologias_projeto_id_fkey",
+        "table": "projeto_tecnologias"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"projeto_tecnologias_projeto_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "projeto_tecnologias_projeto_id_fkey",
+          "public",
+          "\"public\".\"projeto_tecnologias\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"projeto_tecnologias_projeto_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"projeto_tecnologias\"\nADD CONSTRAINT \"projeto_tecnologias_projeto_id_fkey\"\nFOREIGN KEY (\"projeto_id\")\nREFERENCES \"public\".\"projetos\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"projeto_tecnologias_projeto_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "projeto_tecnologias_projeto_id_fkey",
+          "public",
+          "\"public\".\"projeto_tecnologias\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.projeto_tecnologias.projeto_tecnologias_tecnologia_id_fkey",
+    "label": "Add foreign key \"projeto_tecnologias_tecnologia_id_fkey\" on \"projeto_tecnologias\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "projeto_tecnologias_tecnologia_id_fkey",
+        "table": "projeto_tecnologias"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"projeto_tecnologias_tecnologia_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "projeto_tecnologias_tecnologia_id_fkey",
+          "public",
+          "\"public\".\"projeto_tecnologias\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"projeto_tecnologias_tecnologia_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"projeto_tecnologias\"\nADD CONSTRAINT \"projeto_tecnologias_tecnologia_id_fkey\"\nFOREIGN KEY (\"tecnologia_id\")\nREFERENCES \"public\".\"tecnologias\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"projeto_tecnologias_tecnologia_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "projeto_tecnologias_tecnologia_id_fkey",
+          "public",
+          "\"public\".\"projeto_tecnologias\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.projetos.projetos_perfil_id_fkey",
+    "label": "Add foreign key \"projetos_perfil_id_fkey\" on \"projetos\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "projetos_perfil_id_fkey",
+        "table": "projetos"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"projetos_perfil_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "projetos_perfil_id_fkey",
+          "public",
+          "\"public\".\"projetos\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"projetos_perfil_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"projetos\"\nADD CONSTRAINT \"projetos_perfil_id_fkey\"\nFOREIGN KEY (\"perfil_id\")\nREFERENCES \"public\".\"perfil\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"projetos_perfil_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "projetos_perfil_id_fkey",
+          "public",
+          "\"public\".\"projetos\""
+        ]
+      }
+    ]
+  }
+]
