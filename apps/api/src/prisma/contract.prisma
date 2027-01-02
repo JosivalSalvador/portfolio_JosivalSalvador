@@ -12,6 +12,15 @@ native_enum CategoriaTecnologia {
   DEVOPS_FERRAMENTAS = "DEVOPS_FERRAMENTAS"
 }
 
+native_enum CategoriaCertificado {
+  FRONTEND       = "FRONTEND"
+  BACKEND        = "BACKEND"
+  BANCO_DE_DADOS = "BANCO_DE_DADOS"
+  DEVOPS_CLOUD   = "DEVOPS_CLOUD"
+  ARQUITETURA    = "ARQUITETURA"
+  OUTROS         = "OUTROS"
+}
+
 model Perfil {
   id             Uuid                       @id @default(sql`gen_random_uuid()`)
   nomeCompleto   String                     @map("nome_completo")
@@ -26,6 +35,7 @@ model Perfil {
   updatedAt      temporal.updatedAtString() @map("updated_at")
   usuarios       Usuario[]
   projetos       Projeto[]
+  certificados   Certificado[]
 
   @@map("perfil")
 }
@@ -101,4 +111,22 @@ model Release {
   projeto         Projeto                    @relation(fields: [projetoId], references: [id], onDelete: Cascade)
 
   @@map("releases")
+}
+
+model Certificado {
+  id                   Uuid                          @id @default(sql`gen_random_uuid()`)
+  titulo               String
+  instituicao          String
+  categoria            pg.enum(CategoriaCertificado)
+  dataEmissao          DateString                    @map("data_emissao")
+  gradeCurso           String?                       @map("grade_curso")
+  urlCredencial        String?                       @map("url_credencial")
+  urlComprovanteImagem String?                       @map("url_comprovante_imagem")
+  createdAt            TimestamptzString             @default(now()) @map("created_at")
+  updatedAt            temporal.updatedAtString()    @map("updated_at")
+  perfilId             Uuid                          @map("perfil_id")
+  perfil               Perfil                        @relation(fields: [perfilId], references: [id], onDelete: Restrict)
+
+  @@check(expression: sql`url_credencial IS NOT NULL OR url_comprovante_imagem IS NOT NULL`, name: "certificados_meio_de_validacao_check")
+  @@map("certificados")
 }
