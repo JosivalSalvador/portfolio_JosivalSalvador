@@ -91,6 +91,8 @@ Histórico de versões (*controlling*), gerado a partir das tags de release (ini
 | `versao` | Texto | Tag da versão (ex.: `v0.1.0-alpha`, `v0.2.0`, `v1.0.0`). |
 | `changelog` | Texto longo | O que mudou: correções e novas funcionalidades atreladas à tag. |
 | `data_lancamento` | Data | Data em que a tag de release foi criada no GitHub. |
+| `created_at` | Data e hora | Criação do registro. |
+| `updated_at` | Data e hora | Última alteração do registro. |
 
 ---
 
@@ -282,6 +284,8 @@ erDiagram
         texto versao
         texto_longo changelog
         data data_lancamento
+        data_hora created_at
+        data_hora updated_at
     }
     Tecnologias {
         identificador id
