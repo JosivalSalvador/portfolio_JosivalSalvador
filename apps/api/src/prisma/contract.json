@@ -4,6 +4,10 @@
   "target": "postgres",
   "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
   "roots": {
+    "certificados": {
+      "model": "Certificado",
+      "namespace": "public"
+    },
     "perfil": {
       "model": "Perfil",
       "namespace": "public"
@@ -33,6 +37,147 @@
     "namespaces": {
       "public": {
         "models": {
+          "Certificado": {
+            "fields": {
+              "categoria": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "CategoriaCertificado"
+                  }
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "dataEmissao": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "gradeCurso": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "instituicao": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "perfilId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "titulo": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "urlComprovanteImagem": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "urlCredencial": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "perfil": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "perfilId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Perfil",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "categoria": {
+                  "column": "categoria"
+                },
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "dataEmissao": {
+                  "column": "data_emissao"
+                },
+                "gradeCurso": {
+                  "column": "grade_curso"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "instituicao": {
+                  "column": "instituicao"
+                },
+                "perfilId": {
+                  "column": "perfil_id"
+                },
+                "titulo": {
+                  "column": "titulo"
+                },
+                "updatedAt": {
+                  "column": "updated_at"
+                },
+                "urlComprovanteImagem": {
+                  "column": "url_comprovante_imagem"
+                },
+                "urlCredencial": {
+                  "column": "url_credencial"
+                }
+              },
+              "namespaceId": "public",
+              "table": "certificados"
+            }
+          },
           "Perfil": {
             "fields": {
               "biografia": {
@@ -114,6 +259,21 @@
               }
             },
             "relations": {
+              "certificados": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "perfilId"
+                  ]
+                },
+                "to": {
+                  "model": "Certificado",
+                  "namespace": "public"
+                }
+              },
               "projetos": {
                 "cardinality": "1:N",
                 "on": {
@@ -775,6 +935,18 @@
       "public": {
         "entries": {
           "native_enum": {
+            "CategoriaCertificado": {
+              "kind": "postgres-enum",
+              "members": [
+                "FRONTEND",
+                "BACKEND",
+                "BANCO_DE_DADOS",
+                "DEVOPS_CLOUD",
+                "ARQUITETURA",
+                "OUTROS"
+              ],
+              "typeName": "CategoriaCertificado"
+            },
             "CategoriaTecnologia": {
               "kind": "postgres-enum",
               "members": [
@@ -795,6 +967,127 @@
             }
           },
           "table": {
+            "certificados": {
+              "checks": [
+                {
+                  "expression": "url_credencial IS NOT NULL OR url_comprovante_imagem IS NOT NULL",
+                  "name": "certificados_meio_de_validacao_check_5b126db9",
+                  "prefix": "certificados_meio_de_validacao_check"
+                }
+              ],
+              "columns": {
+                "categoria": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "CategoriaCertificado"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "CategoriaCertificado",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "created_at": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "data_emissao": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "grade_curso": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "instituicao": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "perfil_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "titulo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "updated_at": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false
+                },
+                "url_comprovante_imagem": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "url_credencial": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "certificados_perfil_id_idx_0e75ecf5"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "perfil_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "certificados"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "perfil"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "perfil_id"
+                  ],
+                  "name": "certificados_perfil_id_idx_0e75ecf5",
+                  "prefix": "certificados_perfil_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
             "perfil": {
               "columns": {
                 "biografia": {
@@ -1359,6 +1652,17 @@
             }
           },
           "valueSet": {
+            "CategoriaCertificado": {
+              "kind": "valueSet",
+              "values": [
+                "FRONTEND",
+                "BACKEND",
+                "BANCO_DE_DADOS",
+                "DEVOPS_CLOUD",
+                "ARQUITETURA",
+                "OUTROS"
+              ]
+            },
             "CategoriaTecnologia": {
               "kind": "valueSet",
               "values": [
@@ -1381,12 +1685,27 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "261569e1a420efbe194968354b28f2a7872a96af47a02c2b83971ab113b712bc"
+    "storageHash": "cdaff0b1d447ff4c14c817f69ffd3c6534abfe296c1948be14222e890fb3ff3e"
   },
   "execution": {
-    "executionHash": "717d2b03e5ef8626d74d8b23b197398f84d9cb396d6f52beae48d509d10539b5",
+    "executionHash": "90b4ff20feb55beda9aabde8645a206b5d64c2cf24091b3248200b46d68cf18d",
     "mutations": {
       "defaults": [
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "certificados",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
         {
           "onCreate": {
             "id": "timestampNow",

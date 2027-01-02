@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'261569e1a420efbe194968354b28f2a7872a96af47a02c2b83971ab113b712bc'>;
+  StorageHashBase<'cdaff0b1d447ff4c14c817f69ffd3c6534abfe296c1948be14222e890fb3ff3e'>;
 export type ExecutionHash =
-  ExecutionHashBase<'717d2b03e5ef8626d74d8b23b197398f84d9cb396d6f52beae48d509d10539b5'>;
+  ExecutionHashBase<'90b4ff20feb55beda9aabde8645a206b5d64c2cf24091b3248200b46d68cf18d'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -234,6 +234,20 @@ type DefaultLiteralValue<CodecId extends string, Encoded> = CodecId extends keyo
 
 export type FieldOutputTypes = {
   readonly public: {
+    readonly Certificado: {
+      readonly categoria:
+        'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_CLOUD' | 'ARQUITETURA' | 'OUTROS';
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly dataEmissao: CodecTypes['pg/date-string@1']['output'];
+      readonly gradeCurso: CodecTypes['pg/text@1']['output'] | null;
+      readonly id: CodecTypes['pg/uuid@1']['output'];
+      readonly instituicao: CodecTypes['pg/text@1']['output'];
+      readonly perfilId: CodecTypes['pg/uuid@1']['output'];
+      readonly titulo: CodecTypes['pg/text@1']['output'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly urlComprovanteImagem: CodecTypes['pg/text@1']['output'] | null;
+      readonly urlCredencial: CodecTypes['pg/text@1']['output'] | null;
+    };
     readonly Perfil: {
       readonly biografia: CodecTypes['pg/text@1']['output'];
       readonly cargoTitulo: CodecTypes['pg/text@1']['output'];
@@ -300,6 +314,20 @@ export type FieldOutputTypes = {
 };
 export type FieldInputTypes = {
   readonly public: {
+    readonly Certificado: {
+      readonly categoria:
+        'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_CLOUD' | 'ARQUITETURA' | 'OUTROS';
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly dataEmissao: CodecTypes['pg/date-string@1']['input'];
+      readonly gradeCurso: CodecTypes['pg/text@1']['input'] | null;
+      readonly id: CodecTypes['pg/uuid@1']['input'];
+      readonly instituicao: CodecTypes['pg/text@1']['input'];
+      readonly perfilId: CodecTypes['pg/uuid@1']['input'];
+      readonly titulo: CodecTypes['pg/text@1']['input'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly urlComprovanteImagem: CodecTypes['pg/text@1']['input'] | null;
+      readonly urlCredencial: CodecTypes['pg/text@1']['input'] | null;
+    };
     readonly Perfil: {
       readonly biografia: CodecTypes['pg/text@1']['input'];
       readonly cargoTitulo: CodecTypes['pg/text@1']['input'];
@@ -366,6 +394,20 @@ export type FieldInputTypes = {
 };
 export type StorageColumnTypes = {
   readonly public: {
+    readonly certificados: {
+      readonly categoria:
+        'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_CLOUD' | 'ARQUITETURA' | 'OUTROS';
+      readonly created_at: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly data_emissao: CodecTypes['pg/date-string@1']['output'];
+      readonly grade_curso: CodecTypes['pg/text@1']['output'] | null;
+      readonly id: CodecTypes['pg/uuid@1']['output'];
+      readonly instituicao: CodecTypes['pg/text@1']['output'];
+      readonly perfil_id: CodecTypes['pg/uuid@1']['output'];
+      readonly titulo: CodecTypes['pg/text@1']['output'];
+      readonly updated_at: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly url_comprovante_imagem: CodecTypes['pg/text@1']['output'] | null;
+      readonly url_credencial: CodecTypes['pg/text@1']['output'] | null;
+    };
     readonly perfil: {
       readonly biografia: CodecTypes['pg/text@1']['output'];
       readonly cargo_titulo: CodecTypes['pg/text@1']['output'];
@@ -432,6 +474,20 @@ export type StorageColumnTypes = {
 };
 export type StorageColumnInputTypes = {
   readonly public: {
+    readonly certificados: {
+      readonly categoria:
+        'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_CLOUD' | 'ARQUITETURA' | 'OUTROS';
+      readonly created_at: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly data_emissao: CodecTypes['pg/date-string@1']['input'];
+      readonly grade_curso: CodecTypes['pg/text@1']['input'] | null;
+      readonly id: CodecTypes['pg/uuid@1']['input'];
+      readonly instituicao: CodecTypes['pg/text@1']['input'];
+      readonly perfil_id: CodecTypes['pg/uuid@1']['input'];
+      readonly titulo: CodecTypes['pg/text@1']['input'];
+      readonly updated_at: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly url_comprovante_imagem: CodecTypes['pg/text@1']['input'] | null;
+      readonly url_credencial: CodecTypes['pg/text@1']['input'] | null;
+    };
     readonly perfil: {
       readonly biografia: CodecTypes['pg/text@1']['input'];
       readonly cargo_titulo: CodecTypes['pg/text@1']['input'];
@@ -498,6 +554,22 @@ export type StorageColumnInputTypes = {
 };
 
 export namespace Models {
+  export type public_Certificado = {
+    categoria:
+      'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_CLOUD' | 'ARQUITETURA' | 'OUTROS';
+    createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    dataEmissao: CodecTypes['pg/date-string@1']['output'];
+    gradeCurso: CodecTypes['pg/text@1']['output'] | null;
+    id: CodecTypes['pg/uuid@1']['output'];
+    instituicao: CodecTypes['pg/text@1']['output'];
+    perfilId: CodecTypes['pg/uuid@1']['output'];
+    titulo: CodecTypes['pg/text@1']['output'];
+    updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    urlComprovanteImagem: CodecTypes['pg/text@1']['output'] | null;
+    urlCredencial: CodecTypes['pg/text@1']['output'] | null;
+    perfil: public_Perfil;
+    readonly [RelationKeys]?: 'perfil';
+  };
   export type public_Perfil = {
     biografia: CodecTypes['pg/text@1']['output'];
     cargoTitulo: CodecTypes['pg/text@1']['output'];
@@ -510,9 +582,10 @@ export namespace Models {
     urlCvPdf: CodecTypes['pg/text@1']['output'] | null;
     urlGithub: CodecTypes['pg/text@1']['output'];
     urlLinkedin: CodecTypes['pg/text@1']['output'];
+    certificados: public_Certificado[];
     projetos: public_Projeto[];
     usuarios: public_Usuario[];
-    readonly [RelationKeys]?: 'projetos' | 'usuarios';
+    readonly [RelationKeys]?: 'certificados' | 'projetos' | 'usuarios';
   };
   export type public_Projeto = {
     createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
@@ -580,6 +653,7 @@ export namespace Models {
 
 export declare const models: {
   public: {
+    Certificado: Models.public_Certificado;
     Perfil: Models.public_Perfil;
     Projeto: Models.public_Projeto;
     ProjetoTecnologia: Models.public_ProjetoTecnologia;
@@ -607,6 +681,106 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
+            readonly certificados: {
+              columns: {
+                readonly categoria: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly typeName: 'CategoriaCertificado' };
+                  readonly many: false;
+                };
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly many: false;
+                };
+                readonly data_emissao: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly grade_curso: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly instituicao: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly perfil_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly titulo: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updated_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly url_comprovante_imagem: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly url_credencial: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'certificados_perfil_id_idx_0e75ecf5';
+                  readonly prefix: 'certificados_perfil_id_idx';
+                  readonly columns: readonly ['perfil_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'certificados';
+                    readonly columns: readonly ['perfil_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'perfil';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly perfil: {
               columns: {
                 readonly biografia: {
@@ -1089,6 +1263,17 @@ type ContractBase = Omit<
             };
           };
           readonly valueSet: {
+            readonly CategoriaCertificado: {
+              readonly kind: 'valueSet';
+              readonly values: readonly [
+                'FRONTEND',
+                'BACKEND',
+                'BANCO_DE_DADOS',
+                'DEVOPS_CLOUD',
+                'ARQUITETURA',
+                'OUTROS',
+              ];
+            };
             readonly CategoriaTecnologia: {
               readonly kind: 'valueSet';
               readonly values: readonly [
@@ -1113,6 +1298,10 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
+    readonly certificados: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'Certificado';
+    };
     readonly perfil: { readonly namespace: 'public' & NamespaceId; readonly model: 'Perfil' };
     readonly projeto_tecnologias: {
       readonly namespace: 'public' & NamespaceId;
@@ -1130,6 +1319,95 @@ type ContractBase = Omit<
     readonly namespaces: {
       readonly public: {
         readonly models: {
+          readonly Certificado: {
+            readonly fields: {
+              readonly categoria: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'CategoriaCertificado' };
+                };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly dataEmissao: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly gradeCurso: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly instituicao: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly perfilId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly titulo: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly urlComprovanteImagem: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly urlCredencial: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly perfil: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Perfil';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['perfilId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'certificados';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly categoria: { readonly column: 'categoria' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly dataEmissao: { readonly column: 'data_emissao' };
+                readonly gradeCurso: { readonly column: 'grade_curso' };
+                readonly id: { readonly column: 'id' };
+                readonly instituicao: { readonly column: 'instituicao' };
+                readonly perfilId: { readonly column: 'perfil_id' };
+                readonly titulo: { readonly column: 'titulo' };
+                readonly updatedAt: { readonly column: 'updated_at' };
+                readonly urlComprovanteImagem: { readonly column: 'url_comprovante_imagem' };
+                readonly urlCredencial: { readonly column: 'url_credencial' };
+              };
+            };
+          };
           readonly Perfil: {
             readonly fields: {
               readonly biografia: {
@@ -1184,6 +1462,17 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly certificados: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Certificado';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['perfilId'];
+                };
+              };
               readonly projetos: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1641,6 +1930,15 @@ type ContractBase = Omit<
     readonly executionHash: ExecutionHash;
     readonly mutations: {
       readonly defaults: readonly [
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'certificados';
+            readonly field: 'updated_at';
+            readonly namespace: 'public';
+          };
+        },
         {
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };

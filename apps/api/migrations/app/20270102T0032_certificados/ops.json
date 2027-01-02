@@ -1,0 +1,144 @@
+[
+  {
+    "id": "createNativeEnumType.CategoriaCertificado",
+    "label": "Create enum type \"CategoriaCertificado\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "CategoriaCertificado"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"CategoriaCertificado\"",
+        "sql": "CREATE TYPE \"public\".\"CategoriaCertificado\" AS ENUM ('FRONTEND', 'BACKEND', 'BANCO_DE_DADOS', 'DEVOPS_CLOUD', 'ARQUITETURA', 'OUTROS')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.certificados",
+    "label": "Create table \"certificados\"",
+    "summary": "Creates table \"certificados\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "certificados"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"certificados\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"certificados\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"certificados\"",
+        "sql": "CREATE TABLE \"public\".\"certificados\" (\n  \"categoria\" \"CategoriaCertificado\" NOT NULL,\n  \"created_at\" timestamptz DEFAULT (now()) NOT NULL,\n  \"data_emissao\" date NOT NULL,\n  \"grade_curso\" text,\n  \"id\" uuid DEFAULT (gen_random_uuid()) NOT NULL,\n  \"instituicao\" text NOT NULL,\n  \"perfil_id\" uuid NOT NULL,\n  \"titulo\" text NOT NULL,\n  \"updated_at\" timestamptz NOT NULL,\n  \"url_comprovante_imagem\" text,\n  \"url_credencial\" text,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"certificados_meio_de_validacao_check_5b126db9\" CHECK (url_credencial IS NOT NULL OR url_comprovante_imagem IS NOT NULL)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"certificados\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"certificados\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.certificados.certificados_perfil_id_idx_0e75ecf5",
+    "label": "Create index \"certificados_perfil_id_idx_0e75ecf5\" on \"certificados\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "certificados_perfil_id_idx_0e75ecf5",
+        "table": "certificados"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"certificados_perfil_id_idx_0e75ecf5\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"certificados_perfil_id_idx_0e75ecf5\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"certificados_perfil_id_idx_0e75ecf5\"",
+        "sql": "CREATE INDEX \"certificados_perfil_id_idx_0e75ecf5\" ON \"public\".\"certificados\" (\"perfil_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"certificados_perfil_id_idx_0e75ecf5\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"certificados_perfil_id_idx_0e75ecf5\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.certificados.certificados_perfil_id_fkey",
+    "label": "Add foreign key \"certificados_perfil_id_fkey\" on \"certificados\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "certificados_perfil_id_fkey",
+        "table": "certificados"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"certificados_perfil_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "certificados_perfil_id_fkey",
+          "public",
+          "\"public\".\"certificados\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"certificados_perfil_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"certificados\"\nADD CONSTRAINT \"certificados_perfil_id_fkey\"\nFOREIGN KEY (\"perfil_id\")\nREFERENCES \"public\".\"perfil\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"certificados_perfil_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "certificados_perfil_id_fkey",
+          "public",
+          "\"public\".\"certificados\""
+        ]
+      }
+    ]
+  }
+]
