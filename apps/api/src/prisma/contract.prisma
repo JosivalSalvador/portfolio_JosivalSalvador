@@ -74,6 +74,7 @@ model Projeto {
   perfilId             Uuid                       @map("perfil_id")
   perfil               Perfil                     @relation(fields: [perfilId], references: [id], onDelete: Restrict)
   tecnologias          ProjetoTecnologia[]
+  releases             Release[]
 
   @@map("projetos")
 }
@@ -86,4 +87,18 @@ model ProjetoTecnologia {
 
   @@id([projetoId, tecnologiaId])
   @@map("projeto_tecnologias")
+}
+
+model Release {
+  id              Uuid                       @id @default(sql`gen_random_uuid()`)
+  githubReleaseId BigInt?                    @unique @map("github_release_id")
+  versao          String
+  changelog       String?
+  dataLancamento  DateString                 @map("data_lancamento")
+  createdAt       TimestamptzString          @default(now()) @map("created_at")
+  updatedAt       temporal.updatedAtString() @map("updated_at")
+  projetoId       Uuid                       @map("projeto_id")
+  projeto         Projeto                    @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+
+  @@map("releases")
 }
