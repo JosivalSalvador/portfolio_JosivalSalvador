@@ -133,6 +133,8 @@ Mural de conquistas acadêmicas, cursos e certificações profissionais.
 | `grade_curso` | Texto longo | Grade do curso: o que foi ensinado. Exibida no modal de detalhes do certificado, junto com o comprovante e o link de verificação, quando houver. |
 | `url_credencial` | URL | Link externo oficial para validação. |
 | `url_comprovante_imagem` | URL | Imagem da credencial ou diploma, exibida em modal. Ao menos um entre este campo e `url_credencial` deve ser informado. |
+| `created_at` | Data e hora | Criação do registro. |
+| `updated_at` | Data e hora | Última alteração do registro. |
 
 As categorias de `Certificados` (áreas de estudo, como *Arquitetura*) são um conjunto **distinto** das categorias de `Tecnologias` (classificação de ferramentas). O conjunto é fixo: não há tela no painel para gerenciar essas categorias.
 
@@ -304,6 +306,8 @@ erDiagram
         texto_longo grade_curso
         url url_credencial
         url url_comprovante_imagem
+        data_hora created_at
+        data_hora updated_at
     }
 ```
 
