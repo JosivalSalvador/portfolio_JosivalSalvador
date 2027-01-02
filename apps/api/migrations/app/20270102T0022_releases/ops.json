@@ -1,0 +1,164 @@
+[
+  {
+    "id": "table.releases",
+    "label": "Create table \"releases\"",
+    "summary": "Creates table \"releases\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "releases"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"releases\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"releases\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"releases\"",
+        "sql": "CREATE TABLE \"public\".\"releases\" (\n  \"changelog\" text,\n  \"created_at\" timestamptz DEFAULT (now()) NOT NULL,\n  \"data_lancamento\" date NOT NULL,\n  \"github_release_id\" int8,\n  \"id\" uuid DEFAULT (gen_random_uuid()) NOT NULL,\n  \"projeto_id\" uuid NOT NULL,\n  \"updated_at\" timestamptz NOT NULL,\n  \"versao\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"releases\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"releases\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.releases.releases_github_release_id_key",
+    "label": "Add unique constraint on \"releases\" (github_release_id)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "releases_github_release_id_key",
+        "table": "releases"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"releases_github_release_id_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "releases_github_release_id_key",
+          "public",
+          "\"public\".\"releases\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"releases_github_release_id_key\"",
+        "sql": "ALTER TABLE \"public\".\"releases\" ADD CONSTRAINT \"releases_github_release_id_key\" UNIQUE (\"github_release_id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"releases_github_release_id_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "releases_github_release_id_key",
+          "public",
+          "\"public\".\"releases\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.releases.releases_projeto_id_idx_6bee3f9f",
+    "label": "Create index \"releases_projeto_id_idx_6bee3f9f\" on \"releases\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "releases_projeto_id_idx_6bee3f9f",
+        "table": "releases"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"releases_projeto_id_idx_6bee3f9f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"releases_projeto_id_idx_6bee3f9f\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"releases_projeto_id_idx_6bee3f9f\"",
+        "sql": "CREATE INDEX \"releases_projeto_id_idx_6bee3f9f\" ON \"public\".\"releases\" (\"projeto_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"releases_projeto_id_idx_6bee3f9f\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"releases_projeto_id_idx_6bee3f9f\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.releases.releases_projeto_id_fkey",
+    "label": "Add foreign key \"releases_projeto_id_fkey\" on \"releases\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "releases_projeto_id_fkey",
+        "table": "releases"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"releases_projeto_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "releases_projeto_id_fkey",
+          "public",
+          "\"public\".\"releases\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"releases_projeto_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"releases\"\nADD CONSTRAINT \"releases_projeto_id_fkey\"\nFOREIGN KEY (\"projeto_id\")\nREFERENCES \"public\".\"projetos\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"releases_projeto_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "releases_projeto_id_fkey",
+          "public",
+          "\"public\".\"releases\""
+        ]
+      }
+    ]
+  }
+]

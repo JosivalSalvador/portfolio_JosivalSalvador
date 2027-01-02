@@ -16,6 +16,10 @@
       "model": "Projeto",
       "namespace": "public"
     },
+    "releases": {
+      "model": "Release",
+      "namespace": "public"
+    },
     "tecnologias": {
       "model": "Tecnologia",
       "namespace": "public"
@@ -313,6 +317,21 @@
                   "namespace": "public"
                 }
               },
+              "releases": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "projetoId"
+                  ]
+                },
+                "to": {
+                  "model": "Release",
+                  "namespace": "public"
+                }
+              },
               "tecnologias": {
                 "cardinality": "1:N",
                 "on": {
@@ -446,6 +465,114 @@
               },
               "namespaceId": "public",
               "table": "projeto_tecnologias"
+            }
+          },
+          "Release": {
+            "fields": {
+              "changelog": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "dataLancamento": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "githubReleaseId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int8@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "projetoId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "versao": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "projeto": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "projetoId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Projeto",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "changelog": {
+                  "column": "changelog"
+                },
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "dataLancamento": {
+                  "column": "data_lancamento"
+                },
+                "githubReleaseId": {
+                  "column": "github_release_id"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "projetoId": {
+                  "column": "projeto_id"
+                },
+                "updatedAt": {
+                  "column": "updated_at"
+                },
+                "versao": {
+                  "column": "versao"
+                }
+              },
+              "namespaceId": "public",
+              "table": "releases"
             }
           },
           "Tecnologia": {
@@ -969,6 +1096,102 @@
                 }
               ]
             },
+            "releases": {
+              "columns": {
+                "changelog": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "created_at": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "data_lancamento": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "github_release_id": {
+                  "codecId": "pg/int8@1",
+                  "dataType": "pg/int8",
+                  "nullable": true
+                },
+                "id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "projeto_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "updated_at": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false
+                },
+                "versao": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "releases_projeto_id_idx_6bee3f9f"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "projeto_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "releases"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "projetos"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "projeto_id"
+                  ],
+                  "name": "releases_projeto_id_idx_6bee3f9f",
+                  "prefix": "releases_projeto_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "github_release_id"
+                  ]
+                }
+              ]
+            },
             "tecnologias": {
               "columns": {
                 "categoria": {
@@ -1158,10 +1381,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "9117fbcdbec525987b521da3a199f1bac6a467eeed183fee2379b80b69fa77fb"
+    "storageHash": "261569e1a420efbe194968354b28f2a7872a96af47a02c2b83971ab113b712bc"
   },
   "execution": {
-    "executionHash": "365f20a589c739b25f86d30eb018ebd863c3f57c92e1363b88f0e0b38396f8fe",
+    "executionHash": "717d2b03e5ef8626d74d8b23b197398f84d9cb396d6f52beae48d509d10539b5",
     "mutations": {
       "defaults": [
         {
@@ -1190,6 +1413,21 @@
           },
           "ref": {
             "entry": "projetos",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "releases",
             "field": "updated_at",
             "namespace": "public"
           }
