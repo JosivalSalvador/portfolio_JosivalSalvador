@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'9117fbcdbec525987b521da3a199f1bac6a467eeed183fee2379b80b69fa77fb'>;
+  StorageHashBase<'261569e1a420efbe194968354b28f2a7872a96af47a02c2b83971ab113b712bc'>;
 export type ExecutionHash =
-  ExecutionHashBase<'365f20a589c739b25f86d30eb018ebd863c3f57c92e1363b88f0e0b38396f8fe'>;
+  ExecutionHashBase<'717d2b03e5ef8626d74d8b23b197398f84d9cb396d6f52beae48d509d10539b5'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -269,6 +269,16 @@ export type FieldOutputTypes = {
       readonly projetoId: CodecTypes['pg/uuid@1']['output'];
       readonly tecnologiaId: CodecTypes['pg/uuid@1']['output'];
     };
+    readonly Release: {
+      readonly changelog: CodecTypes['pg/text@1']['output'] | null;
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly dataLancamento: CodecTypes['pg/date-string@1']['output'];
+      readonly githubReleaseId: CodecTypes['pg/int8@1']['output'] | null;
+      readonly id: CodecTypes['pg/uuid@1']['output'];
+      readonly projetoId: CodecTypes['pg/uuid@1']['output'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly versao: CodecTypes['pg/text@1']['output'];
+    };
     readonly Tecnologia: {
       readonly categoria: 'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_FERRAMENTAS';
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
@@ -324,6 +334,16 @@ export type FieldInputTypes = {
     readonly ProjetoTecnologia: {
       readonly projetoId: CodecTypes['pg/uuid@1']['input'];
       readonly tecnologiaId: CodecTypes['pg/uuid@1']['input'];
+    };
+    readonly Release: {
+      readonly changelog: CodecTypes['pg/text@1']['input'] | null;
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly dataLancamento: CodecTypes['pg/date-string@1']['input'];
+      readonly githubReleaseId: CodecTypes['pg/int8@1']['input'] | null;
+      readonly id: CodecTypes['pg/uuid@1']['input'];
+      readonly projetoId: CodecTypes['pg/uuid@1']['input'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly versao: CodecTypes['pg/text@1']['input'];
     };
     readonly Tecnologia: {
       readonly categoria: 'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_FERRAMENTAS';
@@ -381,6 +401,16 @@ export type StorageColumnTypes = {
       readonly url_deploy: CodecTypes['pg/text@1']['output'] | null;
       readonly url_repositorio: CodecTypes['pg/text@1']['output'];
     };
+    readonly releases: {
+      readonly changelog: CodecTypes['pg/text@1']['output'] | null;
+      readonly created_at: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly data_lancamento: CodecTypes['pg/date-string@1']['output'];
+      readonly github_release_id: CodecTypes['pg/int8@1']['output'] | null;
+      readonly id: CodecTypes['pg/uuid@1']['output'];
+      readonly projeto_id: CodecTypes['pg/uuid@1']['output'];
+      readonly updated_at: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly versao: CodecTypes['pg/text@1']['output'];
+    };
     readonly tecnologias: {
       readonly categoria: 'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_FERRAMENTAS';
       readonly created_at: CodecTypes['pg/timestamptz-string@1']['output'];
@@ -437,6 +467,16 @@ export type StorageColumnInputTypes = {
       readonly url_deploy: CodecTypes['pg/text@1']['input'] | null;
       readonly url_repositorio: CodecTypes['pg/text@1']['input'];
     };
+    readonly releases: {
+      readonly changelog: CodecTypes['pg/text@1']['input'] | null;
+      readonly created_at: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly data_lancamento: CodecTypes['pg/date-string@1']['input'];
+      readonly github_release_id: CodecTypes['pg/int8@1']['input'] | null;
+      readonly id: CodecTypes['pg/uuid@1']['input'];
+      readonly projeto_id: CodecTypes['pg/uuid@1']['input'];
+      readonly updated_at: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly versao: CodecTypes['pg/text@1']['input'];
+    };
     readonly tecnologias: {
       readonly categoria: 'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_FERRAMENTAS';
       readonly created_at: CodecTypes['pg/timestamptz-string@1']['input'];
@@ -492,8 +532,9 @@ export namespace Models {
     urlDeploy: CodecTypes['pg/text@1']['output'] | null;
     urlRepositorio: CodecTypes['pg/text@1']['output'];
     perfil: public_Perfil;
+    releases: public_Release[];
     tecnologias: public_ProjetoTecnologia[];
-    readonly [RelationKeys]?: 'perfil' | 'tecnologias';
+    readonly [RelationKeys]?: 'perfil' | 'releases' | 'tecnologias';
   };
   export type public_ProjetoTecnologia = {
     projetoId: CodecTypes['pg/uuid@1']['output'];
@@ -501,6 +542,18 @@ export namespace Models {
     projeto: public_Projeto;
     tecnologia: public_Tecnologia;
     readonly [RelationKeys]?: 'projeto' | 'tecnologia';
+  };
+  export type public_Release = {
+    changelog: CodecTypes['pg/text@1']['output'] | null;
+    createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    dataLancamento: CodecTypes['pg/date-string@1']['output'];
+    githubReleaseId: CodecTypes['pg/int8@1']['output'] | null;
+    id: CodecTypes['pg/uuid@1']['output'];
+    projetoId: CodecTypes['pg/uuid@1']['output'];
+    updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    versao: CodecTypes['pg/text@1']['output'];
+    projeto: public_Projeto;
+    readonly [RelationKeys]?: 'projeto';
   };
   export type public_Tecnologia = {
     categoria: 'FRONTEND' | 'BACKEND' | 'BANCO_DE_DADOS' | 'DEVOPS_FERRAMENTAS';
@@ -530,6 +583,7 @@ export declare const models: {
     Perfil: Models.public_Perfil;
     Projeto: Models.public_Projeto;
     ProjetoTecnologia: Models.public_ProjetoTecnologia;
+    Release: Models.public_Release;
     Tecnologia: Models.public_Tecnologia;
     Usuario: Models.public_Usuario;
   };
@@ -826,6 +880,87 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly releases: {
+              columns: {
+                readonly changelog: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly many: false;
+                };
+                readonly data_lancamento: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly github_release_id: {
+                  readonly dataType: 'pg/int8';
+                  readonly codecId: 'pg/int8@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly projeto_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updated_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly versao: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['github_release_id'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'releases_projeto_id_idx_6bee3f9f';
+                  readonly prefix: 'releases_projeto_id_idx';
+                  readonly columns: readonly ['projeto_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'releases';
+                    readonly columns: readonly ['projeto_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'projetos';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly tecnologias: {
               columns: {
                 readonly categoria: {
@@ -984,6 +1119,7 @@ type ContractBase = Omit<
       readonly model: 'ProjetoTecnologia';
     };
     readonly projetos: { readonly namespace: 'public' & NamespaceId; readonly model: 'Projeto' };
+    readonly releases: { readonly namespace: 'public' & NamespaceId; readonly model: 'Release' };
     readonly tecnologias: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'Tecnologia';
@@ -1175,6 +1311,17 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['id'];
                 };
               };
+              readonly releases: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Release';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['projetoId'];
+                };
+              };
               readonly tecnologias: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1253,6 +1400,76 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly projetoId: { readonly column: 'projeto_id' };
                 readonly tecnologiaId: { readonly column: 'tecnologia_id' };
+              };
+            };
+          };
+          readonly Release: {
+            readonly fields: {
+              readonly changelog: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly dataLancamento: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly githubReleaseId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int8@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly projetoId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly versao: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly projeto: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Projeto';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['projetoId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'releases';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly changelog: { readonly column: 'changelog' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly dataLancamento: { readonly column: 'data_lancamento' };
+                readonly githubReleaseId: { readonly column: 'github_release_id' };
+                readonly id: { readonly column: 'id' };
+                readonly projetoId: { readonly column: 'projeto_id' };
+                readonly updatedAt: { readonly column: 'updated_at' };
+                readonly versao: { readonly column: 'versao' };
               };
             };
           };
@@ -1438,6 +1655,15 @@ type ContractBase = Omit<
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'projetos';
+            readonly field: 'updated_at';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'releases';
             readonly field: 'updated_at';
             readonly namespace: 'public';
           };
